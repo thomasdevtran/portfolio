@@ -16,7 +16,7 @@ export interface ProjectDetail {
   artworkCredit?: string;
 }
 
-// Content follows the November 2026 résumé and reviewed project source.
+// Content follows the December 2026 résumé and reviewed project source.
 export const projectDetails: ProjectDetail[] = [
   {
     id: "block-by-cube",
@@ -76,14 +76,19 @@ export const projectDetails: ProjectDetail[] = [
           "Keep progress on the current device, save a build to an account for later, print a complete guide, or share a link that preserves item build settings.",
       },
       {
-        title: "Community & moderation · In development",
+        title: "Community & moderation",
         description:
-          "Implemented discussion topics, replies, private reports, and a moderator queue with role checks, posting quotas, and an audit trail. Hosted discussion and moderation activation is pending.",
+          "Discussion topics, replies, private reports, and a moderator queue with role checks, posting quotas, and an audit trail, live in production. Sign-up includes an under-13 age screen.",
+      },
+      {
+        title: "Load testing & keyset pagination",
+        description:
+          "Load-tested the live site with 500 concurrent virtual users: zero errors, p95 page visit under 300 ms. On a staging copy seeded with 200,000 replies, profiling traced 85% of database time to offset pagination; switching to keyset pagination raised peak read capacity from ~490 to ~750 requests/s.",
       },
       {
         title: "Engine & database verification",
         description:
-          "Added Vitest engine and client tests plus PGlite checks that run SQL migrations and access-policy assertions. GitHub Actions runs tests, catalog validation, type-checked builds, and dependency audits.",
+          "Added Vitest engine and client tests plus PGlite checks that run SQL migrations and access-policy assertions. GitHub Actions runs tests, catalog validation, type-checked builds, and dependency audits, and Vercel deploys main to production. Built with Claude Code as an AI pair engineer, with every diff reviewed before commit.",
       },
     ],
     architecture: [
@@ -109,6 +114,7 @@ export const projectDetails: ProjectDetail[] = [
           "Supabase authentication and a PostgreSQL saved-build library",
           "Owner-only row-level security and private skin-image storage",
           "Revision checks and database-enforced build and upload quotas",
+          "Keyset pagination for community topics",
           "Local storage for build progress and preferences",
         ],
       },
@@ -126,8 +132,10 @@ export const projectDetails: ProjectDetail[] = [
       "Published craft guides for 1,100+ Minecraft items and blocks, plus player skins",
       "Added accounts and a private library for resuming saved builds across devices",
       "Protected private builds with ownership policies and stale-update checks",
-      "Implemented community and moderation workflows, with hosted activation pending",
-      "Added repeatable engine, migration, and access-policy checks in CI",
+      "Shipped a moderated community forum to production",
+      "Load-tested at 500 concurrent virtual users with zero errors",
+      "Raised peak database read capacity from ~490 to ~750 requests/s with keyset pagination",
+      "Added repeatable engine, migration, and access-policy checks in CI/CD",
     ],
     artworkCredit:
       "Minecraft textures and game artwork belong to Mojang Studios. Block by Cube is an independent fan project, not an official Minecraft product.",
@@ -148,7 +156,7 @@ export const projectDetails: ProjectDetail[] = [
     ],
     links: [],
     overview:
-      "Working with engineers and data scientists, I contributed to Shoppyist from initial development through production release. My work focused on extension performance, communication between browser contexts, and a backend for click tracking with support for offline writes.",
+      "Working with the industry partner’s engineers and data scientists, I shipped Shoppyist’s MVP to 500+ users: a TypeScript Chrome extension that suggests alternative products and discounts matched to shoppers’ values. My work focused on extension performance, communication between browser contexts, and offline-tolerant click tracking.",
     problem:
       "Runtime API calls added load time, integration race conditions affected coordination between browser contexts, and click tracking needed to handle interruptions in connectivity.",
     solution:
@@ -167,7 +175,7 @@ export const projectDetails: ProjectDetail[] = [
       {
         title: "Click-tracking backend",
         description:
-          "Co-built a Cloudflare Workers and MongoDB backend to handle click-tracking data.",
+          "Built a Cloudflare Workers and MongoDB API to receive click-tracking data.",
       },
       {
         title: "Offline write buffering",
@@ -200,7 +208,7 @@ export const projectDetails: ProjectDetail[] = [
       },
     ],
     achievements: [
-      "Contributed to a production release reaching 500+ users",
+      "Shipped the MVP to 500+ users",
       "Reduced page load time from about 1 second to under 500 ms",
       "Supported 15+ product configurations with precomputed data",
       "Resolved integration race conditions in extension messaging",
@@ -211,7 +219,7 @@ export const projectDetails: ProjectDetail[] = [
     title: "Vision Bucket",
     subtitle:
       "A React and Express movie platform with watch tracking, collaborative lists, reviews, and discussions.",
-    date: "Apr 2025 – Sep 2026",
+    date: "Apr 2025 – Jun 2025, Sep 2026",
     role: "Full-Stack Developer",
     tags: [
       "React",
@@ -292,6 +300,7 @@ export const projectDetails: ProjectDetail[] = [
           "Firebase ID-token verification",
           "Role-based authorization and resource ownership checks",
           "Rate limiting and structured request logging",
+          "Previously deployed on AWS: Express API on EC2, React build on S3 behind CloudFront",
         ],
       },
       {
@@ -315,8 +324,8 @@ export const projectDetails: ProjectDetail[] = [
     title: "Search Engine & Web Crawler",
     subtitle:
       "A Python search and crawling system covering 50,000+ documents with average query latency below 500 ms.",
-    date: "Information retrieval project",
-    role: "Developer",
+    date: "Jan 2025 – Mar 2025",
+    role: "Developer · UCI course project",
     tags: [
       "Python",
       "Information Retrieval",
