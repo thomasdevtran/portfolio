@@ -325,7 +325,7 @@ export const projectDetails: ProjectDetail[] = [
     subtitle:
       "A Python search and crawling system covering 50,000+ documents with average query latency below 500 ms.",
     date: "Jan 2025 – Mar 2025",
-    role: "Developer · UCI course project",
+    role: "Developer · Course project",
     tags: [
       "Python",
       "Information Retrieval",
