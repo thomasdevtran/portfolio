@@ -120,6 +120,7 @@ export const siteContent = {
       title: "Web & backend",
       items: [
         "React / Vue 3",
+        "HTML / CSS",
         "Three.js / Vite",
         "Chrome Extensions (Manifest V3)",
         "Node.js / Express / REST APIs / OpenAPI",

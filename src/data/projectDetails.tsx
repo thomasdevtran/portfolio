@@ -219,7 +219,7 @@ export const projectDetails: ProjectDetail[] = [
     title: "Vision Bucket",
     subtitle:
       "A React and Express movie platform with watch tracking, collaborative lists, reviews, and discussions.",
-    date: "Apr 2025 – Jun 2025, Sep 2026",
+    date: "Apr 2025 – Jun 2025; resumed Sep 2026",
     role: "Full-Stack Developer",
     tags: [
       "React",
