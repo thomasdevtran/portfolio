@@ -83,7 +83,7 @@ export const projectDetails: ProjectDetail[] = [
       {
         title: "Load testing & keyset pagination",
         description:
-          "Load-tested the live site with 500 concurrent virtual users: zero errors, p95 page visit under 300 ms. On a staging copy seeded with 200,000 replies, profiling traced 85% of database time to offset pagination; switching to keyset pagination raised peak read capacity from ~490 to ~750 requests/s.",
+          "Load-tested the live site with 500 concurrent users: zero errors, p95 page visit under 300 ms. On a staging copy seeded with 200,000 replies, profiling traced 85% of database time to offset pagination; switching to keyset pagination raised peak read capacity from ~490 to ~750 requests/s.",
       },
       {
         title: "Engine & database verification",
@@ -133,7 +133,7 @@ export const projectDetails: ProjectDetail[] = [
       "Added accounts and a private library for resuming saved builds across devices",
       "Protected private builds with ownership policies and stale-update checks",
       "Shipped a moderated community forum to production",
-      "Load-tested at 500 concurrent virtual users with zero errors",
+      "Load-tested at 500 concurrent users with zero errors",
       "Raised peak database read capacity from ~490 to ~750 requests/s with keyset pagination",
       "Added repeatable engine, migration, and access-policy checks in CI/CD",
     ],
