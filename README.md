@@ -20,7 +20,7 @@ Open http://localhost:3000/portfolio/. Use `npm run build` for production and `n
 - `src/App.css` and `src/styles/ProjectPage.css`: shared design and responsive layouts.
 - `public/index.html`: page description and social metadata.
 
-The headshot remains an intentional placeholder until a photo is supplied.
+`public/headshot.jpg` is the headshot: an 800×800 crop from a graduation photo, styled by the `.portrait` rule in `src/App.css`.
 
 ## Hosting
 

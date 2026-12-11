@@ -48,14 +48,13 @@ function HomePage() {
           </div>
         </div>
         <div className="profile-block">
-          <div
-            className="portrait-placeholder"
-            role="img"
-            aria-label="Placeholder for Thomas Tran’s headshot"
-          >
-            <span className="portrait-initials">TT</span>
-            <span className="portrait-caption">Headshot coming soon</span>
-          </div>
+          <img
+            className="portrait"
+            src={`${process.env.PUBLIC_URL}/headshot.jpg`}
+            alt="Thomas Tran at his UC Irvine graduation"
+            width="800"
+            height="800"
+          />
           <p className="location">
             <svg
               viewBox="0 0 24 24"
@@ -146,38 +145,6 @@ function HomePage() {
             </article>
           ))}
         </div>
-      </section>
-      <section
-        className="content-section experience-section"
-        id="experience"
-        aria-labelledby="experience-title"
-      >
-        <div className="section-heading">
-          <div>
-            <p className="eyebrow">Building for real users</p>
-            <h2 id="experience-title">Experience</h2>
-          </div>
-        </div>
-        {experience.map((job) => (
-          <article className="experience-entry" key={job.company}>
-            <div className="experience-meta">
-              <h3>{job.company}</h3>
-              <p>{job.role}</p>
-              <p className="entry-date">{job.date}</p>
-              <p className="entry-context">{job.context}</p>
-            </div>
-            <div>
-              <ul className="experience-highlights">
-                {job.highlights.map((highlight) => (
-                  <li key={highlight}>{highlight}</li>
-                ))}
-              </ul>
-              <Link className="text-link" to={`/project/${job.projectId}`}>
-                More about the project <span aria-hidden="true">→</span>
-              </Link>
-            </div>
-          </article>
-        ))}
       </section>
       <section
         className="content-section about-section"
