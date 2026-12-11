@@ -10,9 +10,9 @@ export const siteContent = {
     ],
   },
   resume: {
-    href: `${process.env.PUBLIC_URL}/Thomas-Tran-Resume.pdf`,
-    label: "Résumé",
-    filename: "Thomas-Tran-Resume.pdf",
+    href: `${process.env.PUBLIC_URL}/Thomas_Tran_Software_Engineer_Resume.pdf`,
+    label: "Resume",
+    filename: "Thomas_Tran_Software_Engineer_Resume.pdf",
   },
   education: [
     {
@@ -53,7 +53,7 @@ export const siteContent = {
   nav: {
     links: [
       { label: "Work", href: "#work" },
-      { label: "Experience", href: "#experience" },
+      { label: "Process", href: "#process" },
       { label: "About", href: "#about" },
       { label: "Education", href: "#education" },
       { label: "Skills", href: "#skills" },
@@ -61,6 +61,14 @@ export const siteContent = {
     ],
   },
   availability: "Open to opportunities",
+  status: "Open to software engineering roles",
+  // Headline numbers, each backed by a project case study.
+  impact: [
+    { value: "500+", label: "users on a shipped Chrome extension" },
+    { value: "1,100+", label: "craft guides in a live full-stack app" },
+    { value: "50,000+", label: "documents in a ranked search engine" },
+    { value: "0", label: "errors at 500 concurrent users" },
+  ],
   projects: [
     {
       id: "block-by-cube",
@@ -69,6 +77,7 @@ export const siteContent = {
       summary:
         "Plan real-life cube crafts from 1,100+ Minecraft items and blocks, plus player skins. Follow 3D build guides, save progress across devices with a private cloud library, and join a moderated community forum.",
       tags: ["Vue 3", "TypeScript", "Supabase", "PostgreSQL", "Three.js"],
+      skills: ["Full-stack", "Frontend", "Databases", "Testing", "Performance"],
       primaryHref: "https://www.blockbycube.com/",
       primaryLabel: "Visit website",
       note: "Browse freely · Optional accounts for private cloud saves",
@@ -81,6 +90,7 @@ export const siteContent = {
       summary:
         "Discover films, track a watchlist, and write reviews. Explore a React/Express platform with collaborative lists, API authorization, integration tests, and safe data migrations.",
       tags: ["React", "TypeScript", "Express", "Firestore"],
+      skills: ["Full-stack", "Frontend", "Backend", "Databases", "Testing"],
       primaryHref: "https://thomasdevtran.github.io/vision_bucket/#/",
       primaryLabel: "Try live demo",
       note: "No sign-in needed · Demo activity stays in your browser",
@@ -93,6 +103,7 @@ export const siteContent = {
       summary:
         "A shopping extension shipped to 500+ users that suggests alternative products and discounts matched to shoppers’ values. Cut load times, fixed cross-context race conditions, and built offline-tolerant click tracking.",
       tags: ["TypeScript", "Cloudflare Workers", "MongoDB"],
+      skills: ["Frontend", "Backend", "Databases", "Performance"],
       primaryHref: "",
       primaryLabel: "",
       note: "Industry capstone · Shipped to 500+ users",
@@ -105,10 +116,51 @@ export const siteContent = {
       summary:
         "Ranked search across 50,000+ documents, with average queries below 500 ms. Built a multithreaded crawler and a memory-efficient indexing pipeline.",
       tags: ["Python", "TF-IDF", "Web Crawling"],
+      skills: ["Backend", "Performance"],
       primaryHref: "https://github.com/thomasdevtran/UCI-websearch",
       primaryLabel: "View crawler source",
       note: "50,000+ documents · Average queries below 500 ms",
       featured: false,
+    },
+  ],
+  // Filter chips above the project grid; each project lists its own skills.
+  skillFilters: [
+    "Full-stack",
+    "Frontend",
+    "Backend",
+    "Databases",
+    "Testing",
+    "Performance",
+  ],
+  // "How I work": every step points to where it happened.
+  process: [
+    {
+      title: "Ship a working version first",
+      description:
+        "Get something real in front of users, then improve it. Block by Cube launched as a browsable guide before it gained accounts, cloud saves, and a forum.",
+      projectId: "block-by-cube",
+      projectLabel: "Block by Cube",
+    },
+    {
+      title: "Measure before optimizing",
+      description:
+        "Profile first, then fix the bottleneck the numbers point to. Profiling traced 85% of database time to offset pagination; keyset pagination raised peak reads from ~490 to ~750 requests/s.",
+      projectId: "block-by-cube",
+      projectLabel: "Block by Cube",
+    },
+    {
+      title: "Protect people’s data by default",
+      description:
+        "Enforce ownership where the data lives, not just in the UI: row-level security and revision checks in Block by Cube, token verification and role checks in Vision Bucket.",
+      projectId: "vision-bucket",
+      projectLabel: "Vision Bucket",
+    },
+    {
+      title: "Automate the checks",
+      description:
+        "Tests, migration checks, and dependency audits run in CI on every change, so improvements don’t quietly break what already works.",
+      projectId: "vision-bucket",
+      projectLabel: "Vision Bucket",
     },
   ],
   skillGroups: [

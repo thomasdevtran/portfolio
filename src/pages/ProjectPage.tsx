@@ -70,6 +70,33 @@ export default function ProjectPage() {
       {project.artworkCredit && (
         <p className="artwork-credit">{project.artworkCredit}</p>
       )}
+      {project.metrics && (
+        <section className="detail-section" aria-labelledby="what-changed">
+          <h2 id="what-changed">What changed</h2>
+          <dl className="metric-grid">
+            {project.metrics.map((metric) => (
+              <div key={metric.label}>
+                <dt>{metric.label}</dt>
+                <dd>
+                  {metric.before && (
+                    <>
+                      <span className="metric-before">
+                        <span className="visually-hidden">from </span>
+                        {metric.before}
+                      </span>
+                      <span className="metric-arrow" aria-hidden="true">
+                        →
+                      </span>
+                      <span className="visually-hidden"> to </span>
+                    </>
+                  )}
+                  {metric.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      )}
       <section className="detail-section">
         <h2>Overview</h2>
         <p>{project.overview}</p>

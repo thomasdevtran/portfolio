@@ -1,9 +1,33 @@
-import { useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link, Route, Routes, useLocation } from "react-router-dom";
 import { siteContent } from "./siteContent";
 import ProjectPage from "./pages/ProjectPage";
+import ResumePage from "./pages/ResumePage";
 import ProjectVisual from "./ProjectVisual";
+import { useReveal, useScrollSpy, useSpotlight } from "./interactions";
 import "./App.css";
+
+function CopyEmailButton({ email }: { email: string }) {
+  const [copied, setCopied] = useState(false);
+  const timer = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(timer.current), []);
+  if (!navigator.clipboard) return null;
+  const copy = async () => {
+    try {
+      await navigator.clipboard.writeText(email);
+      setCopied(true);
+      window.clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      // Clipboard access was refused; the mailto link still works.
+    }
+  };
+  return (
+    <button type="button" className="copy-button" onClick={copy}>
+      <span aria-live="polite">{copied ? "Copied ✓" : "Copy"}</span>
+    </button>
+  );
+}
 
 function HomePage() {
   const {
@@ -12,15 +36,25 @@ function HomePage() {
     skillGroups,
     contact,
     education,
-    experience,
     leadership,
     resume,
+    skillFilters,
+    process: workProcess,
   } = siteContent;
+  const [skill, setSkill] = useState("All");
+  const visibleProjects =
+    skill === "All"
+      ? projects
+      : projects.filter((project) => project.skills.includes(skill));
   return (
     <>
       <section className="hero" aria-labelledby="intro-title">
         <div className="hero-copy">
-          <p className="eyebrow">Software engineer · UC Irvine</p>
+          <Link className="status-pill" to="/#contact">
+            <span className="status-dot" aria-hidden="true" />
+            {siteContent.status}
+            <span aria-hidden="true">→</span>
+          </Link>
           <h1 id="intro-title">
             Hi, I’m <span>Thomas.</span>
           </h1>
@@ -70,8 +104,16 @@ function HomePage() {
           </p>
         </div>
       </section>
+      <dl className="impact reveal" aria-label="Highlights">
+        {siteContent.impact.map((item) => (
+          <div key={item.label}>
+            <dt>{item.label}</dt>
+            <dd>{item.value}</dd>
+          </div>
+        ))}
+      </dl>
       <section
-        className="content-section"
+        className="content-section reveal"
         id="work"
         aria-labelledby="work-title"
       >
@@ -84,8 +126,35 @@ function HomePage() {
             Explore the live sites or read how they’re built
           </span>
         </div>
+        <div
+          className="filter-bar"
+          role="group"
+          aria-label="Filter projects by skill"
+        >
+          {["All", ...skillFilters].map((name) => (
+            <button
+              type="button"
+              key={name}
+              className="filter-chip"
+              aria-pressed={skill === name}
+              onClick={() => setSkill(name)}
+            >
+              {name}
+              <span className="filter-count" aria-hidden="true">
+                {name === "All"
+                  ? projects.length
+                  : projects.filter((p) => p.skills.includes(name)).length}
+              </span>
+            </button>
+          ))}
+        </div>
+        <p className="visually-hidden" aria-live="polite">
+          {skill === "All"
+            ? `Showing all ${projects.length} projects`
+            : `Showing ${visibleProjects.length} ${skill} projects`}
+        </p>
         <div className="project-grid">
-          {projects.map((project) => (
+          {visibleProjects.map((project) => (
             <article
               className={`project-card${project.featured ? " project-card--live" : ""}`}
               key={project.id}
@@ -147,7 +216,36 @@ function HomePage() {
         </div>
       </section>
       <section
-        className="content-section about-section"
+        className="content-section reveal"
+        id="process"
+        aria-labelledby="process-title"
+      >
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">From first version to production</p>
+            <h2 id="process-title">How I work</h2>
+          </div>
+        </div>
+        <ol className="process-list">
+          {workProcess.map((step, index) => (
+            <li key={step.title}>
+              <span className="process-index" aria-hidden="true">
+                {String(index + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <h3>{step.title}</h3>
+                <p>{step.description}</p>
+                <Link className="text-link" to={`/project/${step.projectId}`}>
+                  See it in {step.projectLabel}{" "}
+                  <span aria-hidden="true">→</span>
+                </Link>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </section>
+      <section
+        className="content-section about-section reveal"
         id="about"
         aria-labelledby="about-title"
       >
@@ -179,7 +277,7 @@ function HomePage() {
         </div>
       </section>
       <section
-        className="content-section education-section"
+        className="content-section education-section reveal"
         id="education"
         aria-labelledby="education-title"
       >
@@ -203,7 +301,7 @@ function HomePage() {
         </div>
       </section>
       <section
-        className="content-section"
+        className="content-section reveal"
         id="skills"
         aria-labelledby="skills-title"
       >
@@ -227,7 +325,7 @@ function HomePage() {
         </div>
       </section>
       <section
-        className="content-section leadership-section"
+        className="content-section leadership-section reveal"
         aria-labelledby="leadership-title"
       >
         <div>
@@ -246,7 +344,7 @@ function HomePage() {
         </div>
       </section>
       <section
-        className="contact-section"
+        className="contact-section reveal"
         id="contact"
         aria-labelledby="contact-title"
       >
@@ -258,18 +356,22 @@ function HomePage() {
             <br className="desktop-break" /> I’d love to hear what you’re
             working on.
           </p>
-          <a className="contact-email" href={contact.links[0].href}>
-            {contact.links[0].value} <span aria-hidden="true">↗</span>
-          </a>
+          <div className="contact-email-row">
+            <a className="contact-email" href={contact.links[0].href}>
+              {contact.links[0].value} <span aria-hidden="true">↗</span>
+            </a>
+            <CopyEmailButton email={contact.links[0].value} />
+          </div>
         </div>
         <div className="contact-socials">
-          <a
+          <Link
             className="text-link"
-            href={resume.href}
-            download={resume.filename}
+            to="/resume"
+            target="_blank"
+            rel="noreferrer"
           >
-            {resume.label} <span aria-hidden="true">↓</span>
-          </a>
+            {resume.label} <span aria-hidden="true">↗</span>
+          </Link>
           {contact.links
             .slice(1)
             .filter((link) => link.href !== "#")
@@ -300,8 +402,13 @@ function App() {
     } else window.scrollTo({ top: 0, behavior: "auto" });
     if (pathname === "/") document.title = "Thomas Tran — Software Engineer";
   }, [pathname, hash, key]);
+  const sectionIds = siteContent.nav.links.map((link) => link.href.slice(1));
+  const activeSection = useScrollSpy(sectionIds, pathname === "/");
+  useReveal(pathname);
+  useSpotlight();
   return (
     <div className="site-shell" id="home">
+      <div className="spotlight" aria-hidden="true" />
       <Link className="skip-link" to={`${pathname}#main`}>
         Skip to content
       </Link>
@@ -310,24 +417,34 @@ function App() {
           tt<span>.</span>
         </Link>
         <nav aria-label="Main navigation">
-          {siteContent.nav.links.map((link) => (
-            <Link key={link.href} to={`/${link.href}`}>
-              {link.label}
-            </Link>
-          ))}
+          {siteContent.nav.links.map((link) => {
+            const isActive = activeSection === link.href.slice(1);
+            return (
+              <Link
+                key={link.href}
+                to={`/${link.href}`}
+                className={isActive ? "active" : undefined}
+                aria-current={isActive ? "location" : undefined}
+              >
+                {link.label}
+              </Link>
+            );
+          })}
         </nav>
-        <a
+        <Link
           className="header-contact"
-          href={siteContent.resume.href}
-          download={siteContent.resume.filename}
+          to="/resume"
+          target="_blank"
+          rel="noreferrer"
         >
-          {siteContent.resume.label} <span aria-hidden="true">↓</span>
-        </a>
+          {siteContent.resume.label} <span aria-hidden="true">↗</span>
+        </Link>
       </header>
       <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<HomePage />} />
           <Route path="/project/:id" element={<ProjectPage />} />
+          <Route path="/resume" element={<ResumePage />} />
           <Route
             path="*"
             element={

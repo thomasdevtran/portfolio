@@ -12,6 +12,8 @@ export interface ProjectDetail {
   features: { title: string; description: string }[];
   architecture: { layer: string; items: string[] }[];
   achievements: string[];
+  /** "What changed": outcomes, with a before value when there was a baseline. */
+  metrics?: { value: string; label: string; before?: string }[];
   demoNote?: string;
   artworkCredit?: string;
 }
@@ -137,6 +139,16 @@ export const projectDetails: ProjectDetail[] = [
       "Raised peak database read capacity from ~490 to ~750 requests/s with keyset pagination",
       "Added repeatable engine, migration, and access-policy checks in CI/CD",
     ],
+    metrics: [
+      {
+        before: "~490",
+        value: "~750",
+        label: "peak database reads per second after switching to keyset pagination",
+      },
+      { value: "0", label: "errors with 500 concurrent users" },
+      { value: "<300 ms", label: "p95 page visit during the load test" },
+      { value: "1,100+", label: "items and blocks with craft guides" },
+    ],
     artworkCredit:
       "Minecraft textures and game artwork belong to Mojang Studios. Block by Cube is an independent fan project, not an official Minecraft product.",
   },
@@ -212,6 +224,15 @@ export const projectDetails: ProjectDetail[] = [
       "Reduced page load time from about 1 second to under 500 ms",
       "Supported 15+ product configurations with precomputed data",
       "Resolved integration race conditions in extension messaging",
+    ],
+    metrics: [
+      {
+        before: "~1 s",
+        value: "<500 ms",
+        label: "page load after precomputing telemetry as static JSON",
+      },
+      { value: "500+", label: "users on the shipped MVP" },
+      { value: "15+", label: "product configurations served from static data" },
     ],
   },
   {
@@ -399,6 +420,12 @@ export const projectDetails: ProjectDetail[] = [
       "40% reduction in indexing memory use",
       "Final index below 500 MB",
       "Collected 50,000+ pages using a multithreaded crawler",
+    ],
+    metrics: [
+      { value: "50,000+", label: "documents crawled, indexed, and ranked" },
+      { value: "<500 ms", label: "average query latency" },
+      { value: "−40%", label: "indexing memory with partial indexes" },
+      { value: "<500 MB", label: "final index size" },
     ],
   },
 ];

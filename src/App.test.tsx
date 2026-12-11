@@ -22,7 +22,6 @@ test("shows the portfolio content immediately and has no placeholder links", () 
   ).toBeVisible();
   [
     "Selected projects",
-    "Experience",
     "About me",
     "Education",
     "Leadership",
@@ -98,3 +97,53 @@ test.each(["/project/missing", "/missing"])(
     ).toBeVisible();
   },
 );
+
+test("filters projects by skill and shows how I work", () => {
+  renderPage();
+  const performance = screen.getByRole("button", { name: /^Performance/ });
+  fireEvent.click(performance);
+  expect(performance).toHaveAttribute("aria-pressed", "true");
+  expect(
+    screen.getByRole("link", { name: "Search Engine & Web Crawler" }),
+  ).toBeInTheDocument();
+  expect(
+    screen.queryByRole("link", { name: "Vision Bucket" }),
+  ).not.toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button", { name: /^All/ }));
+  expect(screen.getByRole("link", { name: "Vision Bucket" })).toBeInTheDocument();
+  expect(
+    screen.getByRole("heading", { name: "How I work", level: 2 }),
+  ).toBeInTheDocument();
+});
+
+test("leads case studies with measured outcomes", () => {
+  renderPage("/project/shoppyist");
+  expect(
+    screen.getByRole("heading", { name: "What changed", level: 2 }),
+  ).toBeInTheDocument();
+  expect(screen.getByText(/page load after precomputing/)).toBeInTheDocument();
+  expect(screen.getByText("<500 ms", { exact: false })).toBeInTheDocument();
+});
+
+test("opens the résumé in a new tab with the PDF embedded", () => {
+  renderPage();
+  screen
+    .getAllByRole("link", { name: /^Résum/ })
+    .forEach((link) => {
+      expect(link).toHaveAttribute("href", "/resume");
+      expect(link).toHaveAttribute("target", "_blank");
+    });
+  renderPage("/resume");
+  expect(
+    screen.getByRole("heading", { name: "Résumé", level: 1 }),
+  ).toBeInTheDocument();
+  const pdf = document.querySelector("object.resume-frame");
+  expect(pdf).toHaveAttribute("type", "application/pdf");
+  expect(screen.getByRole("link", { name: /Open PDF/ })).toHaveAttribute(
+    "target",
+    "_blank",
+  );
+  expect(screen.getByRole("link", { name: /Download/ })).toHaveAttribute(
+    "download",
+  );
+});

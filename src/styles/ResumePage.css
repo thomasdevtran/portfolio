@@ -1,0 +1,56 @@
+.resume-page {
+  padding: 32px 0 48px;
+}
+.resume-toolbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+.resume-toolbar .eyebrow {
+  margin-bottom: 8px;
+}
+.resume-toolbar h1 {
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -1px;
+  margin: 0;
+}
+.resume-actions {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.resume-frame {
+  display: block;
+  width: 100%;
+  /* Fill the screen below the sticky header and toolbar. */
+  height: calc(100vh - 200px);
+  min-height: 560px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.resume-fallback {
+  height: 100%;
+  min-height: 260px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 32px 20px;
+  text-align: center;
+}
+.resume-fallback p {
+  color: var(--muted);
+  margin: 0;
+}
+@media (max-width: 760px) {
+  .resume-frame {
+    height: 75vh;
+    min-height: 0;
+  }
+}
