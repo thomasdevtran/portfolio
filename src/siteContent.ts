@@ -98,7 +98,7 @@ export const siteContent = {
     },
     {
       id: "shoppyist",
-      category: "Industry capstone · Browser extension",
+      category: "Professional project · Industry capstone",
       title: "Shoppyist",
       summary:
         "A shopping extension shipped to 500+ users that suggests alternative products and discounts matched to shoppers’ values. Cut load times, fixed cross-context race conditions, and built offline-tolerant click tracking.",
@@ -106,7 +106,7 @@ export const siteContent = {
       skills: ["Frontend", "Backend", "Databases", "Performance"],
       primaryHref: "",
       primaryLabel: "",
-      note: "Industry capstone · Shipped to 500+ users",
+      note: "Chrome extension · Shipped to 500+ users",
       featured: false,
     },
     {
