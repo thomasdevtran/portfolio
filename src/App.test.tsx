@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import App from "./App";
+import { siteContent } from "./siteContent";
 
 beforeEach(() => {
   window.scrollTo = jest.fn();
@@ -128,14 +129,14 @@ test("leads case studies with measured outcomes", () => {
 test("opens the résumé in a new tab with the PDF embedded", () => {
   renderPage();
   screen
-    .getAllByRole("link", { name: /^Résum/ })
+    .getAllByRole("link", { name: new RegExp(`^${siteContent.resume.label}`) })
     .forEach((link) => {
       expect(link).toHaveAttribute("href", "/resume");
       expect(link).toHaveAttribute("target", "_blank");
     });
   renderPage("/resume");
   expect(
-    screen.getByRole("heading", { name: "Résumé", level: 1 }),
+    screen.getByRole("heading", { name: siteContent.resume.label, level: 1 }),
   ).toBeInTheDocument();
   const pdf = document.querySelector("object.resume-frame");
   expect(pdf).toHaveAttribute("type", "application/pdf");
